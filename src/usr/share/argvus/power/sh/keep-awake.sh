@@ -96,7 +96,7 @@ set_state() {
 
 notify_state() {
   state="$1"
-  notify-send "$(argvus_tr power keep_awake.title)" \
+  notify-send -a ARGVUS -i caffeine "$(argvus_tr power keep_awake.title)" \
     "$(argvus_tr power "keep_awake.$state")" 2>/dev/null || true
 }
 
@@ -134,7 +134,7 @@ case "${1:-status}" in
       fi
       printf '%s\n' "$state"
     ) 9>"$STATE_DIR/internal/keep-awake.lock")" || {
-      notify-send "$(argvus_tr power keep_awake.title)" "$(argvus_tr session error.title)" 2>/dev/null || true
+      notify-send -a ARGVUS -i caffeine "$(argvus_tr power keep_awake.title)" "$(argvus_tr session error.title)" 2>/dev/null || true
       exit 1
     }
     # Notification errors do not change the result of an applied operation.

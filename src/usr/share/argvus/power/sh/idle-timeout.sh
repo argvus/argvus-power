@@ -173,6 +173,6 @@ fi
 
 apply_timeout
 [ "$RUNTIME" -eq 1 ] && refresh_runtime
-notify-send "$(argvus_tr power idle.timeout.title)" \
+notify-send -a ARGVUS -i preferences-desktop-screensaver "$(argvus_tr power idle.timeout.title)" \
   "$(argvus_tr power idle.timeout.notification "timeout=$LABEL")" 2>/dev/null || true
 printf '%s\n' "$TIMEOUT"
